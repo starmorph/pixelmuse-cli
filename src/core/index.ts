@@ -34,7 +34,7 @@ export type {
   CheckoutResponse,
 } from './types.js'
 export { ApiError } from './types.js'
-export { timeAgo } from './utils.js'
+export { timeAgo, generationSlug, generationPageUrl } from './utils.js'
 export { initiateDeviceAuth, pollForToken } from './device-auth.js'
 export { detectEditors, configureMcp, type EditorInfo } from './mcp-config.js'
 export { buildMacClipboardArgs } from './clipboard.js'

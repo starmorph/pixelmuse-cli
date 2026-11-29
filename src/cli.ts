@@ -31,6 +31,7 @@ import {
   type PromptTemplate,
   type Settings,
   timeAgo,
+  generationPageUrl,
 } from './core/index.js'
 
 const cli = meow(
@@ -232,7 +233,7 @@ async function handleGenerate(prompt: string) {
     }
 
     if (result.generation.visibility === 'public') {
-      console.log(chalk.cyan(`  View: https://www.pixelmuse.studio/g/${result.generation.id}`))
+      console.log(chalk.cyan(`  View: ${generationPageUrl(result.generation.prompt, result.generation.id)}`))
     }
 
     // Post-generation tips
