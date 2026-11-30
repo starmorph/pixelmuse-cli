@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Box, Text } from 'ink'
 import { TextInput } from '@inkjs/ui'
 import { getTemplate, saveTemplate, extractVariables, type PromptTemplate } from '../core/prompts.js'
+import { useTextEntry } from '../hooks/useTextEntry.js'
 
 type EditorStep = 'name' | 'description' | 'prompt' | 'tags' | 'done'
 
@@ -18,6 +19,8 @@ export default function PromptEditor({ existingName, onDone: _onDone }: Props) {
   const [description, setDescription] = useState(existing?.description ?? '')
   const [prompt, setPrompt] = useState(existing?.prompt ?? '')
   const [tags, setTags] = useState(existing?.tags.join(', ') ?? '')
+
+  useTextEntry(step !== 'done')
 
   const handleSave = () => {
     const vars = extractVariables(prompt)

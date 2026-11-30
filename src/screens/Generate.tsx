@@ -7,6 +7,7 @@ import { pollGeneration } from '../core/polling.js'
 import { imageToBuffer, autoSave } from '../core/image.js'
 import GenerationProgress from '../components/GenerationProgress.js'
 import type { Route } from '../hooks/useRouter.js'
+import { useTextEntry } from '../hooks/useTextEntry.js'
 
 type Step = 'prompt' | 'model' | 'options' | 'generating' | 'preview'
 
@@ -71,6 +72,8 @@ export default function Generate({
     (initialAspectRatio ?? defaultAspectRatio) as AspectRatio,
   )
   const [style] = useState<Style>((initialStyle ?? defaultStyle) as Style)
+
+  useTextEntry(step === 'prompt')
 
   // Generation state
   const [generation, setGeneration] = useState<Generation | null>(null)

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Box, useApp, useInput } from 'ink'
 import { useRouter, type Route } from './hooks/useRouter.js'
 import { useAuth } from './hooks/useAuth.js'
 import { useApi } from './hooks/useApi.js'
 import { useConfig } from './hooks/useConfig.js'
+import { shouldQuitOnInput, TextEntryProvider } from './hooks/useTextEntry.js'
 import { Spinner } from '@inkjs/ui'
 import Header from './components/Header.js'
 import StatusBar from './components/StatusBar.js'
@@ -31,6 +32,7 @@ export default function App({ initialRoute }: AppProps) {
   const auth = useAuth()
   const client = useApi(auth.apiKey)
   const { settings } = useConfig()
+  const [textEntry, setTextEntry] = useState(false)
 
   // Auth gate: redirect to login if needed
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function App({ initialRoute }: AppProps) {
 
   // Global keybinds
   useInput((input, key) => {
-    if (input === 'q') exit()
+    if (shouldQuitOnInput(input, textEntry)) exit()
     if (key.escape) back()
   })
 
@@ -147,10 +149,12 @@ export default function App({ initialRoute }: AppProps) {
   }
 
   return (
-    <Box flexDirection="column">
-      <Header route={route} />
-      {renderScreen()}
-      <StatusBar account={auth.account} />
-    </Box>
+    <TextEntryProvider setActive={setTextEntry}>
+      <Box flexDirection="column">
+        <Header route={route} />
+        {renderScreen()}
+        <StatusBar account={auth.account} hints={textEntry ? 'esc back' : undefined} />
+      </Box>
+    </TextEntryProvider>
   )
 }
