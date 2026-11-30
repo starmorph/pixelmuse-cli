@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Box, Text } from 'ink'
 import { TextInput, Spinner, StatusMessage } from '@inkjs/ui'
+import { useTextEntry } from '../hooks/useTextEntry.js'
 
 interface Props {
   onLogin: (key: string) => Promise<{ success: boolean; error?: string }>
@@ -10,6 +11,8 @@ interface Props {
 export default function Login({ onLogin, onSuccess }: Props) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useTextEntry(!loading)
 
   const handleSubmit = async (value: string) => {
     const key = value.trim()
